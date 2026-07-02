@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="tabs">
+      <button class="tab active" data-tab="timer">计时器</button>
+      <button class="tab" data-tab="history">历史</button>
+      <button class="tab" data-tab="settings">设置</button>
+    </nav>
+
+    <div class="panels">
+      <!-- Timer Panel -->
+      <div class="panel active" id="panel-timer">
+        <div class="timer-display">
+          <svg class="progress-ring" viewBox="0 0 200 200">
+            <circle class="ring-bg" cx="100" cy="100" r="90" />
+            <circle class="ring-progress" cx="100" cy="100" r="90" id="ring" />
+          </svg>
+          <div class="timer-inner">
+            <div class="phase-label" id="phase-label">准备开始</div>
+            <div class="countdown" id="countdown">25:00</div>
+            <div class="session-count" id="session-count"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-primary" id="btn-start">开始</button>
+          <button class="btn btn-secondary" id="btn-reset">重置</button>
+          <button class="btn btn-secondary" id="btn-skip">跳过</button>
+        </div>
+      </div>
+
+      <!-- History Panel -->
+      <div class="panel" id="panel-history">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-today">0</div>
+            <div class="stat-label">今日</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-week">0</div>
+            <div class="stat-label">本周</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">总计</div>
+          </div>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="empty-hint">暂无记录</div>
+        </div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div class="panel" id="panel-settings">
+        <div class="settings-form">
+          <h3>时长设置 (分钟)</h3>
+          <div class="form-row">
+            <label>工作时长</label>
+            <input type="number" id="set-work" min="1" max="120" value="25">
+          </div>
+          <div class="form-row">
+            <label>短休息</label>
+            <input type="number" id="set-short" min="1" max="60" value="5">
+          </div>
+          <div class="form-row">
+            <label>长休息</label>
+            <input type="number" id="set-long" min="1" max="60" value="15">
+          </div>
+          <div class="form-row">
+            <label>长休息间隔 (个番茄)</label>
+            <input type="number" id="set-interval" min="1" max="10" value="4">
+          </div>
+
+          <h3>通知</h3>
+          <div class="form-row toggle-row">
+            <label>提示音</label>
+            <input type="checkbox" id="set-sound" checked>
+          </div>
+          <div class="form-row toggle-row">
+            <label>桌面通知</label>
+            <input type="checkbox" id="set-notify" checked>
+          </div>
+
+          <button class="btn btn-primary" id="btn-save-settings">保存设置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="timer.js"></script>
+  <script src="history.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
